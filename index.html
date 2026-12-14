@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Two deputies. One suspicious crime scene. An extremely overdue case.">
+  <meta property="og:title" content="The Birthday Bandit">
+  <meta property="og:description" content="A very serious investigation into a deeply unserious crime.">
+  <meta name="theme-color" content="#141915">
+  <title>The Birthday Bandit</title>
+  <link rel="icon" href="badge.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="story.js" defer></script>
+</head>
+<body>
+  <div class="docket">
+    <header class="masthead">
+      <div class="unit"><img src="badge.svg" width="35" height="35" alt=""><span>Major Crimes<span class="unit-detail"> &amp; Minor Offenses</span></span></div>
+      <div class="case-status"><span class="status-light" aria-hidden="true"></span><span id="status">Open case</span></div>
+    </header>
+
+    <main>
+      <div class="case" id="case">
+        <section class="briefing" aria-labelledby="headline">
+          <div class="overline"><span class="overline-line" aria-hidden="true"></span><span id="chapter">Case file 001</span></div>
+          <h1 id="headline" tabindex="-1"><span>The Birthday</span> <em>Bandit</em></h1>
+          <p class="brief" id="brief">A crime has been committed. Two deputies are on the case. One of them has a very good reason to be nervous.</p>
+          <div class="controls">
+            <button id="advance" type="button"><span id="action">Open the case</span><svg id="action-icon" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            <button id="back" class="back" type="button" hidden aria-label="Previous scene"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m7 7-7-7 7-7"/></svg></button>
+          </div>
+          <noscript><p class="brief">Turn on JavaScript to follow the investigation.</p></noscript>
+        </section>
+
+        <figure class="frame">
+          <div class="stage">
+            <img id="panel" src="scenes.svg#street" width="900" height="600" alt="Two illustrated deputies investigate an alley while a mysterious figure watches from the shadows.">
+            <div class="frame-index" aria-hidden="true"><span class="capture-dot"></span><span id="frame-index">SCENE 01</span></div>
+            <span class="corner corner-top" aria-hidden="true"></span><span class="corner corner-bottom" aria-hidden="true"></span>
+            <div class="confetti" id="confetti" aria-hidden="true"></div>
+          </div>
+          <figcaption><span id="location">The scene of the crime</span><span id="figure-id">Fig. 01</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="case-footer">
+        <ol class="timeline" aria-label="Investigation progress">
+          <li aria-current="step"><span class="step-number">01</span><span class="step-name">The scene</span></li>
+          <li><span class="step-number">02</span><span class="step-name">The evidence</span></li>
+          <li><span class="step-number">03</span><span class="step-name">The chase</span></li>
+          <li><span class="step-number">04</span><span class="step-name">Case closed</span></li>
+        </ol>
+        <p id="signoff" class="signoff" hidden>Now we’re even.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
