@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="sound.js?v=4" defer></script>
-  <script src="story.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="sound.js?v=5" defer></script>
+  <script src="story.js?v=5" defer></script>
 </head>
 <body>
   <div class="docket">
@@ -22,7 +22,7 @@
       <div class="unit"><img src="badge.svg" width="35" height="35" alt=""><span>Major Crimes<span class="unit-detail"> &amp; Minor Offenses</span></span></div>
       <div class="masthead-controls">
         <div class="case-status"><span class="status-light" aria-hidden="true"></span><span id="status">Open case</span></div>
-        <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Sound effects" aria-pressed="true" title="Mute sound effects" hidden>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true" title="Mute sound" hidden>
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 9v6h4l5 4V5L7 9H3Z"/>
             <path class="sound-waves" d="M15.5 9a4.4 4.4 0 0 1 0 6m2.7-8.7a8 8 0 0 1 0 11.4"/>
@@ -38,7 +38,14 @@
         <section class="briefing" aria-labelledby="headline">
           <div class="overline"><span class="overline-line" aria-hidden="true"></span><span id="chapter">Case file 001</span></div>
           <h1 id="headline" tabindex="-1"><span>The Birthday</span> <em>Bandit</em></h1>
-          <p class="brief" id="brief">Deputies Dawson Carmouche and Linwood Banks are on the case. One of them has a very good reason to be nervous.</p>
+          <div class="case-text">
+            <p class="brief" id="brief">Deputies Dawson Carmouche and Linwood Banks are on the case. One of them has a very good reason to be nervous.</p>
+            <details class="transcript" id="transcript" hidden>
+              <summary>Dialogue</summary>
+              <ul id="dialogue-lines"></ul>
+              <button class="replay-dialogue" id="replay-dialogue" type="button" hidden>Replay audio</button>
+            </details>
+          </div>
           <div class="controls">
             <button id="advance" type="button"><span id="action">Open the case</span><svg id="action-icon" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
             <button id="back" class="back" type="button" hidden aria-label="Previous scene"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m7 7-7-7 7-7"/></svg></button>
@@ -69,6 +76,10 @@
       </div>
     </main>
   </div>
-  <audio id="chase-dialogue" src="chase-dialogue.mp3" preload="auto"></audio>
+  <audio data-voice="street" src="voices/street.mp3" preload="auto"></audio>
+  <audio data-voice="evidence" src="voices/evidence.mp3" preload="auto"></audio>
+  <audio data-voice="chase" src="voices/chase.mp3" preload="auto"></audio>
+  <audio data-voice="capture" src="voices/capture.mp3" preload="auto"></audio>
+  <audio data-voice="party" src="voices/party.mp3" preload="auto"></audio>
 </body>
 </html>

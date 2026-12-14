@@ -77,6 +77,11 @@ h1:focus { outline: 0; }
 h1 span, h1 em { display: block; }
 h1 em { color: var(--gold); font-style: normal; }
 .brief { max-width: 30ch; margin: 0; color: var(--soft); font-size: clamp(1rem, 1.27vw, 1.14rem); line-height: 1.58; }
+.transcript { max-width: 38ch; margin-top: 9px; color: var(--soft); font-size: .89rem; }
+.transcript summary { width: fit-content; padding-block: 4px; color: var(--gold); cursor: pointer; font: 500 .69rem/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.transcript ul { padding: 0; margin: 4px 0 0; list-style: none; }
+.transcript li + li { margin-top: 3px; }
+.transcript strong { margin-inline-end: .42em; color: var(--paper); }
 .controls { display: flex; gap: 9px; margin-top: clamp(20px, 3vw, 34px); }
 button {
   display: inline-flex;
@@ -99,6 +104,8 @@ button:hover { background: #ffe3a0; border-color: #ffe3a0; transform: translateY
 button:active { transform: translateY(1px); }
 button.back { width: 56px; justify-content: center; padding: 0; border-color: var(--line); background: transparent; color: var(--paper); }
 button.back:hover { border-color: var(--gold); background: #ffffff0a; }
+.replay-dialogue { min-height: 44px; margin-top: 7px; border-color: var(--line); padding: 4px 9px; background: transparent; color: var(--gold); font-size: .68rem; }
+.replay-dialogue:hover { border-color: var(--gold); background: #ffffff0a; }
 .sound-toggle {
   justify-content: center;
   min-width: 44px;
@@ -159,7 +166,8 @@ figcaption span:last-child { color: #b5b59d; flex-shrink: 0; }
   h1 { order: 1; margin: -5px 0 0; font-size: clamp(3.5rem, 12.8vw, 6rem); }
   h1 span, h1 em { display: inline; }
   .frame { order: 2; }
-  .brief { order: 3; max-width: 38ch; }
+  .case-text { order: 3; }
+  .brief { max-width: 38ch; }
   .controls { order: 4; margin: -4px 0 0; }
   #advance { flex: 1; }
   figcaption { padding: 9px 10px; font-size: .58rem; }

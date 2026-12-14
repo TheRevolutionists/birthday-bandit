@@ -1,11 +1,12 @@
 const sceneSound = (() => {
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
-  const chaseDialogue = document.querySelector('#chase-dialogue');
+  const dialogueTracks = new Map(Array.from(document.querySelectorAll('audio[data-voice]'), track => [track.dataset.voice, track]));
   const preference = 'birthday-bandit-muted';
   let muted = false;
   let context;
   let noiseBuffer;
   let activeChannel;
+  let activeDialogue;
   let cueVersion = 0;
 
   try {
@@ -64,13 +65,13 @@ const sceneSound = (() => {
       tone(channel, at + .21, 392, .16, { type: 'triangle' });
       tone(channel, at + .32, 588, .34, { type: 'triangle' });
     },
-    chase(channel, at) {
+    chase(channel, at, duration) {
       // Keep the running footsteps under the dialogue, then let the skid finish the joke.
       for (const step of [0, .12, .24, .35]) {
         tone(channel, at + step, 114, .085, { end: 61, volume: .14 });
         burst(channel, at + step, 400, .062, { volume: .13 });
       }
-      const skid = at + (Number.isFinite(chaseDialogue?.duration) ? chaseDialogue.duration : 2.8);
+      const skid = at + (Number.isFinite(duration) ? duration : 2.8);
       tone(channel, skid, 940, .19, { end: 285, type: 'triangle', volume: .26 });
       tone(channel, skid + .17, 224, .14, { end: 76, volume: .36 });
       burst(channel, skid + .17, 900, .17, { type: 'lowpass', volume: .42 });
@@ -95,7 +96,8 @@ const sceneSound = (() => {
   };
 
   function stopCue() {
-    chaseDialogue?.pause();
+    activeDialogue?.pause();
+    activeDialogue = undefined;
     if (!activeChannel) return;
     const channel = activeChannel;
     const now = context.currentTime;
@@ -104,16 +106,19 @@ const sceneSound = (() => {
     activeChannel = undefined;
   }
 
-  async function play(scene, openingCase = false) {
-    if (!AudioEngine || muted) return;
+  async function play(scene) {
+    if (muted) return;
     const version = ++cueVersion;
     stopCue();
+    const dialogue = dialogueTracks.get(scene);
 
     try {
-      if (scene === 'chase' && chaseDialogue) {
-        chaseDialogue.currentTime = 0;
-        chaseDialogue.play().catch(() => {});
+      if (dialogue) {
+        activeDialogue = dialogue;
+        dialogue.currentTime = 0;
+        dialogue.play().catch(() => {});
       }
+      if (!AudioEngine) return;
       context ??= new AudioEngine();
       if (context.state !== 'running') await context.resume();
       if (version !== cueVersion || muted) return;
@@ -123,15 +128,14 @@ const sceneSound = (() => {
       channel.connect(context.destination);
       activeChannel = channel;
       const at = context.currentTime + .018;
-      if (openingCase) cues.street(channel, at);
-      cues[scene](channel, at + (openingCase ? .26 : 0));
+      cues[scene](channel, at, dialogue?.duration);
     } catch {
       // Audio availability does not affect the story controls.
     }
   }
 
   return {
-    supported: Boolean(AudioEngine),
+    supported: Boolean(AudioEngine || dialogueTracks.size),
     get muted() { return muted; },
     setMuted(value) {
       muted = value;
