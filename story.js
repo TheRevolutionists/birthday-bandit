@@ -38,6 +38,8 @@ const panel = document.querySelector('#panel');
 const artwork = new URL(panel.src);
 const advance = document.querySelector('#advance');
 const back = document.querySelector('#back');
+const soundToggle = document.querySelector('#sound-toggle');
+const audio = typeof sceneSound === 'undefined' ? null : sceneSound;
 const signoff = document.querySelector('#signoff');
 const confetti = document.querySelector('#confetti');
 const steps = Array.from(document.querySelectorAll('.timeline li'));
@@ -73,8 +75,10 @@ function celebrate() {
 }
 
 function show(index) {
+  const openingCase = current === 0 && index === 1;
   current = index;
   const scene = scenes[index];
+  audio?.play(scene.id, openingCase);
   const closed = index === scenes.length - 1;
   const number = String(index + 1).padStart(2, '0');
 
@@ -113,3 +117,18 @@ function show(index) {
 
 advance.addEventListener('click', () => show((current + 1) % scenes.length));
 back.addEventListener('click', () => show(current - 1));
+
+if (audio?.supported) {
+  function updateSoundToggle() {
+    soundToggle.setAttribute('aria-pressed', String(!audio.muted));
+    soundToggle.title = audio.muted ? 'Unmute sound effects' : 'Mute sound effects';
+  }
+
+  updateSoundToggle();
+  soundToggle.hidden = false;
+  soundToggle.addEventListener('click', () => {
+    audio.setMuted(!audio.muted);
+    updateSoundToggle();
+    if (!audio.muted) audio.play(scenes[current].id);
+  });
+}
