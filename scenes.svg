@@ -163,7 +163,13 @@
     .speed { animation: speed .55s ease-out 10 }
     .flame { transform-origin: 83px 24px; animation: flicker .7s ease-in-out 12 }
     .party-spark { transform-box: fill-box; transform-origin: center; animation: twinkle 1.9s ease-in-out 5 }
-    .hood-off { opacity: 0; animation: hood-off .9s ease-in both }
+    .airborne-box { animation: airborne-box .9s ease-in-out 5 }
+    .frosting-slide { animation: frosting-slide .72s cubic-bezier(.16,.78,.27,1.2) both }
+    .dawson-block { animation: dawson-block .45s ease-out both }
+    .linwood-block { animation: linwood-block .45s ease-out both }
+    .capture-box { animation: capture-box .45s .27s ease-out both }
+    .busted-stamp { transform-box: fill-box; transform-origin: center; animation: busted-stamp .32s .7s ease-out both }
+    .box-lid { opacity: 0; animation: box-lid .73s ease-out both }
     @keyframes bob { 50% { transform: translateY(-5px) } }
     @keyframes sweep { 50% { transform: rotate(-10deg); opacity: .5 } }
     @keyframes lurk { 50% { transform: translateX(8px) } }
@@ -172,7 +178,13 @@
     @keyframes speed { 0% { opacity: .12; transform: translateX(28px) } 75% { opacity: .72 } 100% { opacity: .12; transform: translateX(-24px) } }
     @keyframes flicker { 50% { transform: scale(.83,1.15) rotate(8deg) } }
     @keyframes twinkle { 50% { transform: scale(.66); opacity: .45 } }
-    @keyframes hood-off { 0%, 33% { opacity: 1; transform: translateY(0) } 76% { opacity: .8 } 100% { opacity: 0; transform: translate(-30px, -94px) rotate(-12deg) } }
+    @keyframes airborne-box { 50% { transform: translate(-12px,-25px) rotate(-11deg) } }
+    @keyframes frosting-slide { from { transform: translate(87px,-43px) rotate(9deg) } to { transform: translate(0,0) rotate(0deg) } }
+    @keyframes dawson-block { from { transform: translateX(-57px) } to { transform: translateX(0) } }
+    @keyframes linwood-block { from { transform: translateX(56px) } to { transform: translateX(0) } }
+    @keyframes capture-box { from { transform: translate(-49px,-90px) rotate(-21deg); opacity: 0 } to { transform: translate(0,0) rotate(0deg); opacity: 1 } }
+    @keyframes busted-stamp { 0% { opacity: 0; transform: scale(1.48) } 62% { opacity: 1; transform: scale(.94) } 100% { opacity: 1; transform: scale(1) } }
+    @keyframes box-lid { 0%, 12% { opacity: 1; transform: translateY(0) } 62% { opacity: 1 } 100% { opacity: 0; transform: translate(46px,-133px) rotate(22deg) } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
   </style>
 
@@ -242,14 +254,50 @@
       <path d="M19 280h238M15 310h141m-132 72h195m-122 22h58m191-185h179m-112 29h133M378 354h214m-102 42h94m-289 31h98m-88 34h96m-351 45h152m480-193h195m-227 35h112m-64 92h143" stroke="#e4cc8c" stroke-width="4"/>
       <path d="M1 244h137m184 28h82m107 38h179m68-60h151m-157 138h161M0 472h82" stroke="#acb784" stroke-width="2"/>
     </g>
-    <g transform="translate(661 93) rotate(8)"><path d="M-4-4h151v81H-4z" fill="#222620"/><path d="M0 0h143v73H0z" fill="#b95d48" stroke="#edac78" stroke-width="2"/><text x="72" y="46" text-anchor="middle" fill="#f7dfb8" font-family="monospace" font-size="24" font-weight="bold">DEAD END</text></g>
-    <ellipse cx="752" cy="533" rx="110" ry="20" fill="#121c19" opacity=".74"/>
-    <ellipse cx="359" cy="542" rx="138" ry="23" fill="#121c19" opacity=".74"/>
-    <g transform="translate(670 241) rotate(12 80 150) scale(1.02)"><g class="run-offset"><use href="#suspect"/><use href="#box" x="103" y="143"/></g></g>
-    <g transform="translate(235 164) rotate(10 106 172) scale(1.15)"><g class="run"><use href="#sheriff"/><path d="M204 191q-3-10 3-14l28-9q10-2 10 6 1 5-5 7l-14 4 3 9-9 9-14 2z" fill="#ad6d4a" stroke="#17221c" stroke-width="3"/></g></g>
-    <g transform="translate(112 444) rotate(-12)"><text x="0" y="0" fill="#e9bc67" stroke="#20291e" stroke-width="5" paint-order="stroke" font-family="monospace" font-size="35" font-weight="bold" font-style="italic" letter-spacing="-2">SKRRRT!</text></g>
-    <g transform="translate(567 184) rotate(-9)"><path d="m0 11 96-17-16 72-35-15-39 30 12-38z" fill="#edd89e" stroke="#272b21" stroke-width="4"/><text x="50" y="36" text-anchor="middle" fill="#33291f" font-family="monospace" font-size="22" font-weight="bold">HEY!</text></g>
+    <g transform="translate(688 92) rotate(8)"><path d="M-4-4h151v81H-4z" fill="#222620"/><path d="M0 0h143v73H0z" fill="#b95d48" stroke="#edac78" stroke-width="2"/><text x="72" y="46" text-anchor="middle" fill="#f7dfb8" font-family="monospace" font-size="24" font-weight="bold">DEAD END</text></g>
+    <ellipse cx="735" cy="535" rx="132" ry="20" fill="#121c19" opacity=".75"/>
+    <ellipse cx="429" cy="548" rx="127" ry="23" fill="#121c19" opacity=".74"/>
+    <ellipse cx="159" cy="545" rx="121" ry="19" fill="#121c19" opacity=".74"/>
+    <path d="M555 529q63-9 82-36 9-11 24-4l21 10q23-5 53 4 25 8 22 20-3 9-30 11l-77 7q-44 20-105 12-24-3-19-10 3-7 29-14z" fill="#d39d91" stroke="#614844" stroke-width="4"/>
+    <path d="M571 541q48-4 68-17m17-14q27-7 51 1m31 16 16-2" fill="none" stroke="#f4ceaf" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(633 239) rotate(23 80 149) scale(.98)"><g class="run-offset"><use href="#suspect"/></g></g>
+    <g transform="translate(749 285) rotate(18)"><g class="airborne-box"><use href="#box"/><path d="M-12 5-35-3m25 20-31-5m30 21-20 4" fill="none" stroke="#edc37d" stroke-width="3" stroke-linecap="round"/></g></g>
+    <g transform="translate(316 214) rotate(12 103 165) scale(.96)"><g class="run"><use href="#sheriff"/><path d="M204 191q-3-10 3-14l28-9q10-2 10 6 1 5-5 7l-14 4 3 9-9 9-14 2z" fill="#ad6d4a" stroke="#17221c" stroke-width="3"/></g></g>
+    <g transform="translate(65 241) rotate(15 103 165) scale(.88)"><g class="run-offset"><use href="#rookie"/></g></g>
+    <g transform="translate(56 126) rotate(-8)"><path d="M0 15Q112-9 236 1l-6 61-83 5-18 32-13-29L8 73z" fill="#edd89e" stroke="#272b21" stroke-width="4"/><text x="119" y="48" text-anchor="middle" fill="#33291f" font-family="monospace" font-size="26" font-weight="bold">HE’S GOT CAKE!</text></g>
+    <g transform="translate(570 451) rotate(-12)"><text x="0" y="0" fill="#f4cf79" stroke="#292b20" stroke-width="10" paint-order="stroke" font-family="monospace" font-size="48" font-weight="bold" font-style="italic" letter-spacing="-3">SKRRRT!</text></g>
     <path d="M0 0h900v600H0z" fill="url(#paper-grain)" opacity=".57"/>
+  </g>
+
+  <g id="capture" class="scene">
+    <use href="#alley"/>
+    <path d="M0 0h900v600H0z" fill="#4d3025" opacity=".23"/>
+    <path d="M386 0h133l235 560H117z" fill="#f7cb79" opacity=".21"/>
+    <ellipse cx="445" cy="539" rx="343" ry="37" fill="#16201c" opacity=".76"/>
+    <path d="M345 525q26-23 72-24l125 7q33 6 38 18 6 12-40 18-57 8-93 6l-107-4q-42-2-42-9 0-5 47-12z" fill="#d6938e" stroke="#644742" stroke-width="4"/>
+    <path d="M350 539q27-2 47-15m14 17q53 8 106-3m19-16 14 4" fill="none" stroke="#f0c4a6" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(95 205) scale(.95)"><g class="dawson-block"><use href="#rookie"/><path d="M210 136h25l1 11-24 3" fill="#d29a70" stroke="#141c19" stroke-width="3" stroke-linecap="round"/></g></g>
+    <g transform="translate(586 189) scale(1.03)"><g class="linwood-block"><use href="#sheriff"/><path d="M24 207q12-14 19-8l15 2q9 3 6 10-8 11-22 7l-21 9z" fill="#ab6c46" stroke="#19221d" stroke-width="3.5"/></g></g>
+    <g transform="translate(366 254)">
+      <g class="frosting-slide" stroke="#1b1e1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="m10 117 25-18-18-31-20 1-9 17zM151 96l23 22 21-32-9-18-22 2z" fill="#30343a"/>
+        <path d="M-9 75q-6-10-5-19l-2-23q0-6 5-6 5 0 6 6l4 16-1-26q0-6 6-6 5 0 5 6l2 23 5-16q3-6 8-3 3 2 2 8l-5 25q-2 13-13 18zM171 77q-10-5-14-16l-5-20q-2-7 4-9 4-1 7 4l6 15 1-23q1-7 6-7 5 0 5 6v23l6-16q3-5 7-3 5 2 4 8l-3 21q-1 11-12 18z" fill="#333536" stroke-width="3.5"/>
+        <path d="M57 87q-19-2-31 17l-16 13 8 24q13 12 32 2l8-7-3 63q38 21 80 2l-2-67 18 13q18 3 25-17l-11-19-23-23z" fill="#39383d"/>
+        <path d="M38 174q-12 22-36 35-16 7-13 25 28 24 59 8l47-27 50 27q35 15 57-9 3-9-8-15-25-15-39-36-11-16-25-15l-35 11-32-8z" fill="#333534"/>
+        <path d="M-10 223q22-21 48-10l16 24q-36 22-66 0zm162 14 16-23q24-10 45 6 7 8 1 16-26 20-62 1z" fill="#1a2220"/>
+        <path d="M17 224q13-7 23 4m135-1q12-6 22 0" fill="none" stroke="#736760" stroke-width="3"/>
+        <path d="M49 73Q38 24 68 7q33-19 62 9l18 60-23 35-45 1z" fill="#34363a"/>
+        <path d="M62 76q-6-36 18-49 28-10 43 11l13 37-22 23-33-1z" fill="#181e1d"/>
+        <path d="M50 77q-9-43 25-65m53 18 13 43m-55 50 8 50m24-60 12-8" fill="none" stroke="#726968" stroke-width="2.7"/>
+        <path d="M74 62h9m23 0h8" stroke="#f0c477" stroke-width="4"/>
+        <ellipse cx="94" cy="80" rx="5" ry="7" fill="#302823" stroke="#e3b574" stroke-width="2"/>
+        <path d="M47 199q12-8 23-4m63 2q13-1 24 7" stroke="#716459" stroke-width="2.5" fill="none"/>
+      </g>
+    </g>
+    <g transform="translate(586 344) rotate(-9 53 21)"><g class="capture-box"><use href="#box"/></g></g>
+    <g transform="translate(-37 383) rotate(-8)"><path d="M0 0h351v29H0z" fill="url(#tape)" stroke="#4a3824" stroke-width="2"/></g>
+    <g transform="translate(352 84) rotate(-7)"><g class="busted-stamp"><path d="M0 0h220v80H0z" fill="#37281f" stroke="#ee9676" stroke-width="4"/><path d="M7 7h206v66H7z" fill="none" stroke="#ee9676" stroke-width="1.5"/><text x="110" y="55" text-anchor="middle" fill="#ffc399" font-family="monospace" font-size="39" font-weight="bold" letter-spacing="3">BUSTED!</text></g></g>
+    <path d="M0 0h900v600H0z" fill="url(#paper-grain)" opacity=".53"/>
   </g>
 
   <g id="party" class="scene">
@@ -264,13 +312,13 @@
     <g color="#f3a793"><use href="#spark" x="333" y="209"/><use href="#spark" x="425" y="275" class="party-spark"/><use href="#spark" x="841" y="302"/><use href="#spark" x="90" y="396" class="party-spark"/></g>
     <path d="M0 512q455-50 900 0v88H0Z" fill="#2c392e"/>
     <ellipse cx="441" cy="547" rx="340" ry="30" fill="#121d18" opacity=".6"/>
-    <g transform="translate(146 217) scale(1.01)"><g class="bob"><use href="#rookie"/><path d="M70 112q-20 1-29 12l25 32 18-16 22 14 26-14 12 14 16-31-29-12q-16 19-29 19-18 1-32-18z" fill="#56534b" stroke="#202824" stroke-width="3"/><path d="M87 140q15 7 31 0m35-12-9 13" fill="none" stroke="#8c7764" stroke-width="2"/><path d="M93 86q10 7 21-2-4 13-12 12-6-1-9-10z" fill="#f7cc9f" stroke="#503a2c" stroke-width="2"/></g></g>
+    <g transform="translate(146 217) scale(1.01)"><g class="bob"><use href="#rookie"/><path d="M93 86q10 7 21-2-4 13-12 12-6-1-9-10z" fill="#f7cc9f" stroke="#503a2c" stroke-width="2"/></g></g>
     <g transform="translate(538 211) scale(1.02)"><g class="quick"><use href="#sheriff"/><path d="M94 97q11 6 24-1-5 10-14 10-7-1-10-9z" fill="#ead6ac" stroke="#3b2a21" stroke-width="2"/><path d="M12 195q-3-12 5-28l4-20-9-28q-2-8 4-10 5-2 8 6l8 21 6-24q3-8 8-6 7 2 4 10l-5 26q10-2 14 6 3 9-11 22l-5 23-13 12z" fill="#ae6e48" stroke="#19221d" stroke-width="3.5"/><path d="M27 155q5-10 17-8m-6 17q-7-4-5-9" fill="none" stroke="#764934" stroke-width="2"/></g></g>
     <path d="M357 455q82-18 171 0l38 145H319z" fill="#524a35" stroke="#252a21" stroke-width="4"/>
     <path d="M337 508q136-21 210 1l9 43q-115-10-231 5z" fill="#946a46" opacity=".7"/>
     <ellipse cx="442" cy="461" rx="94" ry="21" fill="#d39b64" stroke="#392d21" stroke-width="4"/>
     <use href="#cake" x="360" y="344"/>
-    <g transform="translate(164 200) scale(.98)"><g class="hood-off" stroke-linejoin="round" stroke-linecap="round"><path d="M39 86Q27 25 62 7q31-18 57 9l21 62-24 31-47 1z" fill="#30343a" stroke="#181d1a" stroke-width="5"/><path d="M52 76Q46 39 71 25q26-12 43 8l15 40-21 26-32-2z" fill="#171e1d"/><path d="M41 76q-5-46 26-63m54 14 13 43" fill="none" stroke="#6c6864" stroke-width="2.7"/><path d="M67 56q9-6 17 2m12-2q9-5 16 0" fill="none" stroke="#e8ba72" stroke-width="3.3"/></g></g>
+    <g transform="translate(356 350) scale(1.61 2.1)"><g class="box-lid"><use href="#box"/></g></g>
     <path d="m371 318 10-8m107 11 10 4m-54-21v-8m-40 24-3-8m65 1 6-8" stroke="#edd390" stroke-width="3" fill="none" stroke-linecap="round"/>
     <path d="M0 0h900v600H0z" fill="url(#paper-grain)" opacity=".59"/>
   </g>

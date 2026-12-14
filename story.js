@@ -1,27 +1,33 @@
 const scenes = [
   {
     id: 'street', chapter: 'Case file 001', title: 'The Birthday', emphasis: 'Bandit',
-    brief: 'A crime has been committed. Two deputies are on the case. One of them has a very good reason to be nervous.',
+    brief: 'Deputies Dawson Carmouche and Linwood Banks are on the case. One of them has a very good reason to be nervous.',
     action: 'Open the case', location: 'The scene of the crime',
-    art: 'Two deputies, one with dark curls and one in a sheriff hat, investigate an alley while a shadowy figure watches.'
+    art: 'Dawson and Linwood investigate an alley while a mysterious figure watches from the shadows.'
   },
   {
     id: 'evidence', chapter: 'Evidence log', title: 'Follow the', emphasis: 'crumbs.',
-    brief: 'Frosting on the floor. A guilty-looking calendar. The sheriff takes one look at his partner. “You sure you don’t remember anything?”',
+    brief: 'Frosting on the floor. A guilty-looking calendar. Linwood looks at Dawson. “You sure you don’t remember anything?”',
     action: 'Follow that shadow', location: 'Exhibit A / Suspicious frosting',
-    art: 'The two deputies study a giant calendar, a frosting smear and a blurry suspect photo on an evidence board.'
+    art: 'Dawson and Linwood study a giant calendar, a frosting smear and a blurry suspect photo on an evidence board.'
   },
   {
     id: 'chase', chapter: 'Suspect in sight', title: 'Stop right', emphasis: 'there!',
-    brief: 'The suspect makes a break for it. The sheriff cuts him off at a dead end. Somehow, the guy’s still holding a bakery box.',
-    action: 'Unmask the bandit', location: 'Alley pursuit / Suspect cornered',
-    art: 'The sheriff corners the mysterious figure carrying a bakery box at a dead end.'
+    brief: 'The bandit bolts with a bakery box. Dawson yells, “He’s got cake!” Linwood yells, “Then run like it’s the last slice!”',
+    action: 'Catch the bandit', location: 'Alley pursuit / Frosting on the pavement',
+    art: 'Dawson and Linwood chase the hooded bandit. The bandit skids through a puddle of frosting and the bakery box flies out of his hands.'
+  },
+  {
+    id: 'capture', chapter: 'Suspect in custody', title: 'You’re under', emphasis: 'arrest!',
+    brief: 'Dawson blocks the exit. Linwood catches the box. The bandit puts his hands up and asks if his delivery tip is still good.',
+    action: 'Open the cake box', location: 'Suspect surrendered / Cake secured',
+    art: 'Dawson blocks the exit with crime-scene tape while Linwood catches the bakery box. The hooded bandit sits in a puddle of frosting with both hands raised. A Busted stamp lands over the scene.'
   },
   {
     id: 'party', chapter: 'Case closed', title: 'Happy Late', emphasis: 'Bday!',
-    brief: 'The bandit was me. My crime? Forgetting your birthday. My sentence? Putting way too much effort into this apology.',
+    brief: 'Linwood, you caught the delivery guy. I’m the one who forgot your birthday. I plead guilty and ask for credit for cake served. — Dawson',
     action: 'Replay the case', location: 'Exhibit B / Cake in custody',
-    art: 'The curly-haired deputy is revealed as the bandit. He presents a cake while the sheriff flashes a peace sign under festive bunting.'
+    art: 'Dawson presents a birthday cake while Linwood flashes a peace sign under festive bunting.'
   }
 ];
 
@@ -29,6 +35,7 @@ const dossier = document.querySelector('.docket');
 const casePanel = document.querySelector('#case');
 const headline = document.querySelector('#headline');
 const panel = document.querySelector('#panel');
+const artwork = new URL(panel.src);
 const advance = document.querySelector('#advance');
 const back = document.querySelector('#back');
 const signoff = document.querySelector('#signoff');
@@ -74,7 +81,8 @@ function show(index) {
   dossier.classList.toggle('is-closed', closed);
   headline.querySelector('span').textContent = scene.title;
   headline.querySelector('em').textContent = scene.emphasis;
-  panel.src = `scenes.svg#${scene.id}`;
+  artwork.hash = scene.id;
+  panel.src = artwork.href;
   panel.alt = scene.art;
   for (const key of ['chapter', 'brief', 'action', 'location']) {
     labels[key].textContent = scene[key];

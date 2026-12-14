@@ -111,7 +111,7 @@ figcaption { display: flex; justify-content: space-between; gap: 10px; border-to
 figcaption span:last-child { color: #b5b59d; flex-shrink: 0; }
 
 .case-footer { border-top: 1px solid var(--line); padding-block: 19px 28px; }
-.timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2.25vw, 32px); margin: 0; padding: 0; list-style: none; }
+.timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 2.25vw, 32px); margin: 0; padding: 0; list-style: none; }
 .timeline li { display: flex; align-items: center; gap: 11px; min-height: 37px; padding-top: 12px; border-top: 2px solid #464c40; color: #b5b8a8; font: 500 .71rem/1.25 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
 .timeline li[aria-current] { border-color: var(--gold); color: var(--paper); }
 .timeline li.is-done { border-color: #aa8d4b; }
