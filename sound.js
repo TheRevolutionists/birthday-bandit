@@ -1,5 +1,6 @@
 const sceneSound = (() => {
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  const chaseDialogue = document.querySelector('#chase-dialogue');
   const preference = 'birthday-bandit-muted';
   let muted = false;
   let context;
@@ -64,14 +65,15 @@ const sceneSound = (() => {
       tone(channel, at + .32, 588, .34, { type: 'triangle' });
     },
     chase(channel, at) {
-      // Running footsteps, a rubber squeal, and a frosting splat.
+      // Keep the running footsteps under the dialogue, then let the skid finish the joke.
       for (const step of [0, .12, .24, .35]) {
-        tone(channel, at + step, 114, .085, { end: 61, volume: .35 });
-        burst(channel, at + step, 400, .062, { volume: .32 });
+        tone(channel, at + step, 114, .085, { end: 61, volume: .14 });
+        burst(channel, at + step, 400, .062, { volume: .13 });
       }
-      tone(channel, at + .42, 940, .19, { end: 285, type: 'triangle', volume: .26 });
-      tone(channel, at + .59, 224, .14, { end: 76, volume: .36 });
-      burst(channel, at + .59, 900, .17, { type: 'lowpass', volume: .42 });
+      const skid = at + (Number.isFinite(chaseDialogue?.duration) ? chaseDialogue.duration : 2.8);
+      tone(channel, skid, 940, .19, { end: 285, type: 'triangle', volume: .26 });
+      tone(channel, skid + .17, 224, .14, { end: 76, volume: .36 });
+      burst(channel, skid + .17, 900, .17, { type: 'lowpass', volume: .42 });
     },
     capture(channel, at) {
       // A box landing, followed by the BUSTED stamp.
@@ -93,6 +95,7 @@ const sceneSound = (() => {
   };
 
   function stopCue() {
+    chaseDialogue?.pause();
     if (!activeChannel) return;
     const channel = activeChannel;
     const now = context.currentTime;
@@ -107,6 +110,10 @@ const sceneSound = (() => {
     stopCue();
 
     try {
+      if (scene === 'chase' && chaseDialogue) {
+        chaseDialogue.currentTime = 0;
+        chaseDialogue.play().catch(() => {});
+      }
       context ??= new AudioEngine();
       if (context.state !== 'running') await context.resume();
       if (version !== cueVersion || muted) return;
